@@ -17,7 +17,7 @@
           "baudrate": "Baud rate",
           "input_count": "Number of inputs",
           "output_count": "Number of outputs",
-          "multiviewer": "Quad multiviewer available (HMA0505A60)",
+          "multiviewer": "Quad multiviewer available (HMA0404A60)",
           "model": "Model"
         },
         "data_description": {
@@ -32,7 +32,7 @@
           "port": "TCP port",
           "input_count": "Number of inputs",
           "output_count": "Number of outputs",
-          "multiviewer": "Quad multiviewer available (HMA0505A60)",
+          "multiviewer": "Quad multiviewer available (HMA0404A60)",
           "model": "Model"
         },
         "data_description": {
@@ -129,7 +129,7 @@
           "output_15": "Output 15 (HDMI OUT 15)",
           "output_16": "Output 16 (HDMI OUT 16)",
           "quad_name": "Name of the quad view source",
-          "multiviewer": "Quad multiviewer available (HMA0505A60)",
+          "multiviewer": "Quad multiviewer available (HMA0404A60)",
           "scan_interval": "Polling interval",
           "route_buttons": "Create input→output buttons",
           "all_buttons": "Create input→all outputs buttons"
@@ -226,7 +226,7 @@
     },
     "quad": {
       "name": "Quad multiviewer",
-      "description": "Shows all inputs at once on one output (or on all outputs if no output is given). HMA0505A60 only.",
+      "description": "Shows all inputs at once on one output (or on all outputs if no output is given). HMA0404A60 only.",
       "fields": {
         "device_id": {
           "name": "Matrix",

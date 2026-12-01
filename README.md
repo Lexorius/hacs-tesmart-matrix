@@ -5,7 +5,7 @@
 [🇬🇧 English version](README.en.md)
 
 HACS-Integration zur Steuerung einer **TESmart HDMI-Matrix** (4x4, getestet gegen das
-Protokoll der **HMA0505A60**) aus Home Assistant – per **RS232** (serieller Port,
+Protokoll der **HMA0404A60**) aus Home Assistant – per **RS232** (serieller Port,
 USB-Adapter, UART des Hosts) oder per **TCP** (LAN-Port der Matrix oder ser2net).
 
 Die Besonderheit: Für jede Kombination **Eingang → Ausgang** legt die Integration einen
@@ -20,7 +20,7 @@ eigenen **Button** an. Damit kann unter jeder HDMI-Dose im Raum ein Knopf liegen
 | `select.<matrix>_<ausgang>` | Quelle je Ausgang auswählen (Eingangsname oder „Quad“) |
 | `button.<matrix>_<eingang>_<ausgang>` | Schaltet genau diesen Eingang auf diesen Ausgang („Besprechungsraum → TV 1“) |
 | `button.<matrix>_<eingang>_alle_ausgange` | Eingang auf alle Ausgänge |
-| `button.<matrix>_quad_<ausgang>` | Quad-Multiviewer auf diesem Ausgang (HMA0505A60) |
+| `button.<matrix>_quad_<ausgang>` | Quad-Multiviewer auf diesem Ausgang (HMA0404A60) |
 | `button.<matrix>_spiegeln` | 1→1, 2→2, 3→3, 4→4 |
 | `button.<matrix>_status_aktualisieren` | Routing neu abfragen |
 | `tesmart_matrix.switch` | Service: Eingang (Nummer/Name/`quad`) auf Ausgang (Nummer/Name) |
@@ -127,7 +127,7 @@ Siehe `custom_components/tesmart_matrix/protocol.py`. Kurzfassung (ASCII, ohne Z
 | `MT00SWXXYYNT` | Eingang XX → Ausgang YY (zweistellig) |
 | `MT00SWXX00NT` | Eingang XX → alle Ausgänge |
 | `MT00SW0000NT` | Spiegeln 1→1, 2→2 … |
-| `MT00SW0Y0+NT` | Ausgang Y → Quad-Multiviewer (HMA0505A60) |
+| `MT00SW0Y0+NT` | Ausgang Y → Quad-Multiviewer (HMA0404A60) |
 | `MT00SW000+NT` | Alle Ausgänge → Quad-Multiviewer |
 | `MT00RD0000NT` | Status abfragen → Antwort `LINK:OYIX;END` je Ausgang (`X` = `+` bei Quad) |
 

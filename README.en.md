@@ -5,7 +5,7 @@
 [🇩🇪 Deutsche Version](README.md)
 
 HACS integration that controls a **TESmart HDMI matrix** (4x4, built against the
-**HMA0505A60** protocol) from Home Assistant over **RS232** (serial port, USB adapter,
+**HMA0404A60** protocol) from Home Assistant over **RS232** (serial port, USB adapter,
 host UART) or **TCP** (the matrix's LAN port or a ser2net bridge).
 
 The special part: the integration creates one **button per input → output pair**, so a
@@ -19,7 +19,7 @@ socket that routes exactly that socket to that display.
 | `select.<matrix>_<output>` | Pick the source for an output (input name or "Quad") |
 | `button.<matrix>_<input>_<output>` | Route this input to this output ("Meeting room → TV 1") |
 | `button.<matrix>_<input>_all_outputs` | Input to every output |
-| `button.<matrix>_quad_<output>` | Quad multiviewer on this output (HMA0505A60) |
+| `button.<matrix>_quad_<output>` | Quad multiviewer on this output (HMA0404A60) |
 | `button.<matrix>_mirror` | 1→1, 2→2, 3→3, 4→4 |
 | `button.<matrix>_refresh_status` | Re-query the routing |
 | `tesmart_matrix.switch` | Service: input (number/name/`quad`) to output (number/name) |

@@ -5,7 +5,7 @@ from typing import Final
 
 DOMAIN: Final = "tesmart_matrix"
 MANUFACTURER: Final = "TESmart"
-DEFAULT_MODEL: Final = "HMA0505A60"
+DEFAULT_MODEL: Final = "HMA0404A60"
 
 # ── Verbindung ──────────────────────────────────────────────────────────────
 CONF_CONNECTION_TYPE: Final = "connection_type"
@@ -44,7 +44,7 @@ MIN_SCAN_INTERVAL: Final = 5
 INPUT_NAME_KEY: Final = "input_{index}"
 OUTPUT_NAME_KEY: Final = "output_{index}"
 
-# ── Quad-Multiviewer (HMA0505A60) ───────────────────────────────────────────
+# ── Quad-Multiviewer (HMA0404A60) ───────────────────────────────────────────
 # Im Protokoll wird die Quad-Ansicht als Eingang "+" gemeldet.
 QUAD_INPUT: Final = "quad"
 

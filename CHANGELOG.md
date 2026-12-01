@@ -3,7 +3,7 @@
 ## [0.1.0] — 2025-12-01
 
 ### Hinzugefügt
-- Erste Version: Steuerung einer TESmart-HDMI-Matrix (4x4, z. B. HMA0505A60) per RS232
+- Erste Version: Steuerung einer TESmart-HDMI-Matrix (4x4, z. B. HMA0404A60) per RS232
   (serieller Port / USB-Adapter / UART) oder TCP (LAN-Port der Matrix, ser2net).
 - Config-Flow mit Verbindungstest, Anzahl Ein-/Ausgänge und frei benennbaren HDMI-Buchsen.
 - `select`-Entity je Ausgang (Quelle wählen), inkl. Quad-Multiviewer als Quelle.

@@ -1,7 +1,7 @@
 """Reines Protokoll der TESmart-HDMI-Matrix (ohne Home-Assistant-Abhängigkeiten).
 
 Quelle: TESmart "4X4 HDMI matrix communication protocol" sowie die
-Befehlstabelle aus dem Handbuch der HMA0505A60.
+Befehlstabelle aus dem Handbuch der HMA0404A60.
 
 Serielle Parameter: 9600 Baud, 8 Datenbits, keine Parität, 1 Stoppbit,
 keine Flusskontrolle. LAN: TCP-Port 5000 (Standard-IP 192.168.1.10).
@@ -11,7 +11,7 @@ Befehle (PC → Matrix), alle ASCII, ohne Zeilenende:
     MT00SWXX00NT   Eingang XX auf alle Ausgänge
     MT00SWXXYYNT   Eingang XX auf Ausgang YY (zweistellig, 01..)
     MT00RD0000NT   Status abfragen
-    MT00SW0Y0+NT   Ausgang Y in den Quad-Multiviewer-Modus (HMA0505A60)
+    MT00SW0Y0+NT   Ausgang Y in den Quad-Multiviewer-Modus (HMA0404A60)
     MT00SW000+NT   Alle Ausgänge in den Quad-Multiviewer-Modus
     MT00RD01XXNT   Preset XX laden      (8x8-Protokoll)
     MT00SV00XXNT   Preset XX speichern  (8x8-Protokoll)
@@ -69,7 +69,7 @@ def cmd_status() -> bytes:
 
 
 def cmd_quad(output_no: int, max_ports: int = 9) -> bytes:
-    """Ausgang ``output_no`` in den Quad-Multiviewer-Modus (HMA0505A60).
+    """Ausgang ``output_no`` in den Quad-Multiviewer-Modus (HMA0404A60).
 
     Das Handbuch dokumentiert die Form ``MT00SW0Y0+NT`` mit einstelligem Y.
     """
@@ -78,7 +78,7 @@ def cmd_quad(output_no: int, max_ports: int = 9) -> bytes:
 
 
 def cmd_quad_all() -> bytes:
-    """Alle Ausgänge in den Quad-Multiviewer-Modus (HMA0505A60)."""
+    """Alle Ausgänge in den Quad-Multiviewer-Modus (HMA0404A60)."""
     return b"MT00SW000+NT"
 
 
