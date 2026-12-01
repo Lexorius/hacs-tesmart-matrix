@@ -1,3 +1,5 @@
+<img src="images/logo.svg" alt="Logo" width="96" align="right">
+
 # TESmart HDMI Matrix for Home Assistant
 
 [🇩🇪 Deutsche Version](README.md)
