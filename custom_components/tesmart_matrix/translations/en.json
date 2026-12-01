@@ -1,0 +1,308 @@
+{
+  "title": "TESmart HDMI Matrix",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connection type",
+        "description": "How is the matrix connected? Serial: RS232 port of the matrix via USB adapter or the host's UART. TCP: the matrix's own LAN port (default port 5000) or a serial-to-network bridge (ser2net).",
+        "data": {
+          "connection_type": "Connection"
+        }
+      },
+      "serial": {
+        "title": "Serial connection",
+        "description": "9600 baud, 8N1 is the matrix default. Enter a device path manually if it is not listed (e.g. /dev/ttyAMA1 or /dev/serial/by-id/…).",
+        "data": {
+          "serial_port": "Serial port",
+          "baudrate": "Baud rate",
+          "input_count": "Number of inputs",
+          "output_count": "Number of outputs",
+          "multiviewer": "Quad multiviewer available (HMA0505A60)",
+          "model": "Model"
+        },
+        "data_description": {
+          "multiviewer": "Adds a 'Quad' source to every output that shows all four inputs at once."
+        }
+      },
+      "tcp": {
+        "title": "TCP connection",
+        "description": "IP address of the matrix (LAN port) or of a serial-to-network bridge. The matrix default is 192.168.1.10:5000.",
+        "data": {
+          "host": "Host / IP address",
+          "port": "TCP port",
+          "input_count": "Number of inputs",
+          "output_count": "Number of outputs",
+          "multiviewer": "Quad multiviewer available (HMA0505A60)",
+          "model": "Model"
+        },
+        "data_description": {
+          "multiviewer": "Adds a 'Quad' source to every output that shows all four inputs at once."
+        }
+      },
+      "names": {
+        "title": "Name the HDMI sockets",
+        "description": "Give every HDMI socket a name. Inputs are the sockets where devices are plugged in (e.g. 'Meeting room'), outputs are the displays (e.g. 'TV 1'). The integration creates one button per input→output pair, named like 'Meeting room → TV 1'.",
+        "data": {
+          "input_1": "Input 1 (HDMI IN 1)",
+          "input_2": "Input 2 (HDMI IN 2)",
+          "input_3": "Input 3 (HDMI IN 3)",
+          "input_4": "Input 4 (HDMI IN 4)",
+          "input_5": "Input 5 (HDMI IN 5)",
+          "input_6": "Input 6 (HDMI IN 6)",
+          "input_7": "Input 7 (HDMI IN 7)",
+          "input_8": "Input 8 (HDMI IN 8)",
+          "input_9": "Input 9 (HDMI IN 9)",
+          "input_10": "Input 10 (HDMI IN 10)",
+          "input_11": "Input 11 (HDMI IN 11)",
+          "input_12": "Input 12 (HDMI IN 12)",
+          "input_13": "Input 13 (HDMI IN 13)",
+          "input_14": "Input 14 (HDMI IN 14)",
+          "input_15": "Input 15 (HDMI IN 15)",
+          "input_16": "Input 16 (HDMI IN 16)",
+          "output_1": "Output 1 (HDMI OUT 1)",
+          "output_2": "Output 2 (HDMI OUT 2)",
+          "output_3": "Output 3 (HDMI OUT 3)",
+          "output_4": "Output 4 (HDMI OUT 4)",
+          "output_5": "Output 5 (HDMI OUT 5)",
+          "output_6": "Output 6 (HDMI OUT 6)",
+          "output_7": "Output 7 (HDMI OUT 7)",
+          "output_8": "Output 8 (HDMI OUT 8)",
+          "output_9": "Output 9 (HDMI OUT 9)",
+          "output_10": "Output 10 (HDMI OUT 10)",
+          "output_11": "Output 11 (HDMI OUT 11)",
+          "output_12": "Output 12 (HDMI OUT 12)",
+          "output_13": "Output 13 (HDMI OUT 13)",
+          "output_14": "Output 14 (HDMI OUT 14)",
+          "output_15": "Output 15 (HDMI OUT 15)",
+          "output_16": "Output 16 (HDMI OUT 16)",
+          "quad_name": "Name of the quad view source"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not open the connection. Check port/host and cabling.",
+      "no_response": "Connection opened, but the matrix did not answer the status request (wrong port, baud rate or cable?).",
+      "name_empty": "Every input and output needs a name.",
+      "input_names_not_unique": "Input names must be unique.",
+      "output_names_not_unique": "Output names must be unique."
+    },
+    "abort": {
+      "already_configured": "This matrix is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TESmart matrix options",
+        "description": "Rename sockets, change the polling interval or switch button creation on/off. The integration reloads after saving.",
+        "data": {
+          "input_1": "Input 1 (HDMI IN 1)",
+          "input_2": "Input 2 (HDMI IN 2)",
+          "input_3": "Input 3 (HDMI IN 3)",
+          "input_4": "Input 4 (HDMI IN 4)",
+          "input_5": "Input 5 (HDMI IN 5)",
+          "input_6": "Input 6 (HDMI IN 6)",
+          "input_7": "Input 7 (HDMI IN 7)",
+          "input_8": "Input 8 (HDMI IN 8)",
+          "input_9": "Input 9 (HDMI IN 9)",
+          "input_10": "Input 10 (HDMI IN 10)",
+          "input_11": "Input 11 (HDMI IN 11)",
+          "input_12": "Input 12 (HDMI IN 12)",
+          "input_13": "Input 13 (HDMI IN 13)",
+          "input_14": "Input 14 (HDMI IN 14)",
+          "input_15": "Input 15 (HDMI IN 15)",
+          "input_16": "Input 16 (HDMI IN 16)",
+          "output_1": "Output 1 (HDMI OUT 1)",
+          "output_2": "Output 2 (HDMI OUT 2)",
+          "output_3": "Output 3 (HDMI OUT 3)",
+          "output_4": "Output 4 (HDMI OUT 4)",
+          "output_5": "Output 5 (HDMI OUT 5)",
+          "output_6": "Output 6 (HDMI OUT 6)",
+          "output_7": "Output 7 (HDMI OUT 7)",
+          "output_8": "Output 8 (HDMI OUT 8)",
+          "output_9": "Output 9 (HDMI OUT 9)",
+          "output_10": "Output 10 (HDMI OUT 10)",
+          "output_11": "Output 11 (HDMI OUT 11)",
+          "output_12": "Output 12 (HDMI OUT 12)",
+          "output_13": "Output 13 (HDMI OUT 13)",
+          "output_14": "Output 14 (HDMI OUT 14)",
+          "output_15": "Output 15 (HDMI OUT 15)",
+          "output_16": "Output 16 (HDMI OUT 16)",
+          "quad_name": "Name of the quad view source",
+          "multiviewer": "Quad multiviewer available (HMA0505A60)",
+          "scan_interval": "Polling interval",
+          "route_buttons": "Create input→output buttons",
+          "all_buttons": "Create input→all outputs buttons"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not open the connection. Check port/host and cabling.",
+      "no_response": "Connection opened, but the matrix did not answer the status request (wrong port, baud rate or cable?).",
+      "name_empty": "Every input and output needs a name.",
+      "input_names_not_unique": "Input names must be unique.",
+      "output_names_not_unique": "Output names must be unique."
+    }
+  },
+  "selector": {
+    "connection_type": {
+      "options": {
+        "serial": "Serial (RS232 / USB adapter / UART)",
+        "tcp": "TCP (LAN port or ser2net)"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "output": {
+        "name": "{output}"
+      }
+    },
+    "button": {
+      "route": {
+        "name": "{input} → {output}"
+      },
+      "route_all": {
+        "name": "{input} → all outputs"
+      },
+      "mirror": {
+        "name": "Mirror (1→1, 2→2, …)"
+      },
+      "refresh": {
+        "name": "Refresh status"
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "No TESmart matrix found for this device_id."
+    },
+    "device_required": {
+      "message": "Several matrices are configured – please pass device_id."
+    }
+  },
+  "services": {
+    "switch": {
+      "name": "Switch input to output",
+      "description": "Routes one input (number, name or 'quad') to one output (number or name).",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Target matrix; optional if only one is configured."
+        },
+        "input": {
+          "name": "Input",
+          "description": "Input number (1–4), its name, or 'quad'."
+        },
+        "output": {
+          "name": "Output",
+          "description": "Output number (1–4) or its name."
+        }
+      }
+    },
+    "switch_all": {
+      "name": "Switch input to all outputs",
+      "description": "Routes one input to every output.",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Target matrix; optional if only one is configured."
+        },
+        "input": {
+          "name": "Input",
+          "description": "Input number (1–4), its name, or 'quad'."
+        }
+      }
+    },
+    "mirror": {
+      "name": "Mirror",
+      "description": "Input 1 → output 1, 2 → 2, 3 → 3, 4 → 4.",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Target matrix; optional if only one is configured."
+        }
+      }
+    },
+    "quad": {
+      "name": "Quad multiviewer",
+      "description": "Shows all inputs at once on one output (or on all outputs if no output is given). HMA0505A60 only.",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Target matrix; optional if only one is configured."
+        },
+        "output": {
+          "name": "Output",
+          "description": "Output number or name; omit for all outputs."
+        }
+      }
+    },
+    "save_preset": {
+      "name": "Save preset",
+      "description": "Stores the current routing in preset slot 1–8 (8x8 protocol command, may not be supported by every model).",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Target matrix; optional if only one is configured."
+        },
+        "preset": {
+          "name": "Preset",
+          "description": "Slot 1–8."
+        }
+      }
+    },
+    "load_preset": {
+      "name": "Load preset",
+      "description": "Recalls preset slot 1–8 (8x8 protocol command, may not be supported by every model).",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Target matrix; optional if only one is configured."
+        },
+        "preset": {
+          "name": "Preset",
+          "description": "Slot 1–8."
+        }
+      }
+    },
+    "set_buzzer": {
+      "name": "Key beep on/off",
+      "description": "Enables or mutes the matrix buzzer (8x8 protocol command, may not be supported by every model).",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Target matrix; optional if only one is configured."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "True = beep on, False = mute."
+        }
+      }
+    },
+    "send_raw": {
+      "name": "Send raw command",
+      "description": "Sends an arbitrary ASCII command (e.g. MT00SW0102NT) and refreshes the status afterwards.",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Target matrix; optional if only one is configured."
+        },
+        "command": {
+          "name": "Command",
+          "description": "ASCII command string without line ending."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Refresh status",
+      "description": "Queries the current routing from the matrix.",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Target matrix; optional if only one is configured."
+        }
+      }
+    }
+  }
+}

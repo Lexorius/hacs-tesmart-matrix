@@ -1,0 +1,308 @@
+{
+  "title": "TESmart HDMI Matrix",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbindungsart",
+        "description": "Wie ist die Matrix angeschlossen? Seriell: RS232-Port der Matrix über USB-Adapter oder UART des Hosts. TCP: LAN-Port der Matrix (Standard-Port 5000) oder eine Seriell-Netzwerk-Brücke (ser2net).",
+        "data": {
+          "connection_type": "Verbindung"
+        }
+      },
+      "serial": {
+        "title": "Serielle Verbindung",
+        "description": "9600 Baud, 8N1 ist die Voreinstellung der Matrix. Nicht gelistete Geräte können manuell eingetragen werden (z. B. /dev/ttyAMA1 oder /dev/serial/by-id/…).",
+        "data": {
+          "serial_port": "Serieller Port",
+          "baudrate": "Baudrate",
+          "input_count": "Anzahl Eingänge",
+          "output_count": "Anzahl Ausgänge",
+          "multiviewer": "Quad-Multiviewer vorhanden (HMA0505A60)",
+          "model": "Modell"
+        },
+        "data_description": {
+          "multiviewer": "Fügt jedem Ausgang die Quelle „Quad“ hinzu, die alle vier Eingänge gleichzeitig zeigt."
+        }
+      },
+      "tcp": {
+        "title": "TCP-Verbindung",
+        "description": "IP-Adresse der Matrix (LAN-Port) oder einer Seriell-Netzwerk-Brücke. Voreinstellung der Matrix: 192.168.1.10:5000.",
+        "data": {
+          "host": "Host / IP-Adresse",
+          "port": "TCP-Port",
+          "input_count": "Anzahl Eingänge",
+          "output_count": "Anzahl Ausgänge",
+          "multiviewer": "Quad-Multiviewer vorhanden (HMA0505A60)",
+          "model": "Modell"
+        },
+        "data_description": {
+          "multiviewer": "Fügt jedem Ausgang die Quelle „Quad“ hinzu, die alle vier Eingänge gleichzeitig zeigt."
+        }
+      },
+      "names": {
+        "title": "HDMI-Buchsen benennen",
+        "description": "Gib jeder HDMI-Buchse einen Namen. Eingänge sind die Dosen, an denen Geräte angeschlossen werden (z. B. „Besprechungsraum“), Ausgänge die Anzeigen (z. B. „TV 1“). Die Integration legt pro Eingang→Ausgang-Paar einen Button an, benannt wie „Besprechungsraum → TV 1“.",
+        "data": {
+          "input_1": "Eingang 1 (HDMI IN 1)",
+          "input_2": "Eingang 2 (HDMI IN 2)",
+          "input_3": "Eingang 3 (HDMI IN 3)",
+          "input_4": "Eingang 4 (HDMI IN 4)",
+          "input_5": "Eingang 5 (HDMI IN 5)",
+          "input_6": "Eingang 6 (HDMI IN 6)",
+          "input_7": "Eingang 7 (HDMI IN 7)",
+          "input_8": "Eingang 8 (HDMI IN 8)",
+          "input_9": "Eingang 9 (HDMI IN 9)",
+          "input_10": "Eingang 10 (HDMI IN 10)",
+          "input_11": "Eingang 11 (HDMI IN 11)",
+          "input_12": "Eingang 12 (HDMI IN 12)",
+          "input_13": "Eingang 13 (HDMI IN 13)",
+          "input_14": "Eingang 14 (HDMI IN 14)",
+          "input_15": "Eingang 15 (HDMI IN 15)",
+          "input_16": "Eingang 16 (HDMI IN 16)",
+          "output_1": "Ausgang 1 (HDMI OUT 1)",
+          "output_2": "Ausgang 2 (HDMI OUT 2)",
+          "output_3": "Ausgang 3 (HDMI OUT 3)",
+          "output_4": "Ausgang 4 (HDMI OUT 4)",
+          "output_5": "Ausgang 5 (HDMI OUT 5)",
+          "output_6": "Ausgang 6 (HDMI OUT 6)",
+          "output_7": "Ausgang 7 (HDMI OUT 7)",
+          "output_8": "Ausgang 8 (HDMI OUT 8)",
+          "output_9": "Ausgang 9 (HDMI OUT 9)",
+          "output_10": "Ausgang 10 (HDMI OUT 10)",
+          "output_11": "Ausgang 11 (HDMI OUT 11)",
+          "output_12": "Ausgang 12 (HDMI OUT 12)",
+          "output_13": "Ausgang 13 (HDMI OUT 13)",
+          "output_14": "Ausgang 14 (HDMI OUT 14)",
+          "output_15": "Ausgang 15 (HDMI OUT 15)",
+          "output_16": "Ausgang 16 (HDMI OUT 16)",
+          "quad_name": "Name der Quad-Ansicht"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung konnte nicht geöffnet werden. Port/Host und Verkabelung prüfen.",
+      "no_response": "Verbindung offen, aber die Matrix antwortet nicht auf die Statusabfrage (falscher Port, Baudrate oder Kabel?).",
+      "name_empty": "Jeder Ein- und Ausgang braucht einen Namen.",
+      "input_names_not_unique": "Eingangsnamen müssen eindeutig sein.",
+      "output_names_not_unique": "Ausgangsnamen müssen eindeutig sein."
+    },
+    "abort": {
+      "already_configured": "Diese Matrix ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "TESmart-Matrix-Optionen",
+        "description": "Buchsen umbenennen, Abfrageintervall ändern oder die Button-Erzeugung ein-/ausschalten. Die Integration wird nach dem Speichern neu geladen.",
+        "data": {
+          "input_1": "Eingang 1 (HDMI IN 1)",
+          "input_2": "Eingang 2 (HDMI IN 2)",
+          "input_3": "Eingang 3 (HDMI IN 3)",
+          "input_4": "Eingang 4 (HDMI IN 4)",
+          "input_5": "Eingang 5 (HDMI IN 5)",
+          "input_6": "Eingang 6 (HDMI IN 6)",
+          "input_7": "Eingang 7 (HDMI IN 7)",
+          "input_8": "Eingang 8 (HDMI IN 8)",
+          "input_9": "Eingang 9 (HDMI IN 9)",
+          "input_10": "Eingang 10 (HDMI IN 10)",
+          "input_11": "Eingang 11 (HDMI IN 11)",
+          "input_12": "Eingang 12 (HDMI IN 12)",
+          "input_13": "Eingang 13 (HDMI IN 13)",
+          "input_14": "Eingang 14 (HDMI IN 14)",
+          "input_15": "Eingang 15 (HDMI IN 15)",
+          "input_16": "Eingang 16 (HDMI IN 16)",
+          "output_1": "Ausgang 1 (HDMI OUT 1)",
+          "output_2": "Ausgang 2 (HDMI OUT 2)",
+          "output_3": "Ausgang 3 (HDMI OUT 3)",
+          "output_4": "Ausgang 4 (HDMI OUT 4)",
+          "output_5": "Ausgang 5 (HDMI OUT 5)",
+          "output_6": "Ausgang 6 (HDMI OUT 6)",
+          "output_7": "Ausgang 7 (HDMI OUT 7)",
+          "output_8": "Ausgang 8 (HDMI OUT 8)",
+          "output_9": "Ausgang 9 (HDMI OUT 9)",
+          "output_10": "Ausgang 10 (HDMI OUT 10)",
+          "output_11": "Ausgang 11 (HDMI OUT 11)",
+          "output_12": "Ausgang 12 (HDMI OUT 12)",
+          "output_13": "Ausgang 13 (HDMI OUT 13)",
+          "output_14": "Ausgang 14 (HDMI OUT 14)",
+          "output_15": "Ausgang 15 (HDMI OUT 15)",
+          "output_16": "Ausgang 16 (HDMI OUT 16)",
+          "quad_name": "Name der Quad-Ansicht",
+          "multiviewer": "Quad-Multiviewer vorhanden (HMA0505A60)",
+          "scan_interval": "Abfrageintervall",
+          "route_buttons": "Eingang→Ausgang-Buttons anlegen",
+          "all_buttons": "Eingang→alle-Ausgänge-Buttons anlegen"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung konnte nicht geöffnet werden. Port/Host und Verkabelung prüfen.",
+      "no_response": "Verbindung offen, aber die Matrix antwortet nicht auf die Statusabfrage (falscher Port, Baudrate oder Kabel?).",
+      "name_empty": "Jeder Ein- und Ausgang braucht einen Namen.",
+      "input_names_not_unique": "Eingangsnamen müssen eindeutig sein.",
+      "output_names_not_unique": "Ausgangsnamen müssen eindeutig sein."
+    }
+  },
+  "selector": {
+    "connection_type": {
+      "options": {
+        "serial": "Seriell (RS232 / USB-Adapter / UART)",
+        "tcp": "TCP (LAN-Port oder ser2net)"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "output": {
+        "name": "{output}"
+      }
+    },
+    "button": {
+      "route": {
+        "name": "{input} → {output}"
+      },
+      "route_all": {
+        "name": "{input} → alle Ausgänge"
+      },
+      "mirror": {
+        "name": "Spiegeln (1→1, 2→2, …)"
+      },
+      "refresh": {
+        "name": "Status aktualisieren"
+      }
+    }
+  },
+  "exceptions": {
+    "device_not_found": {
+      "message": "Keine TESmart-Matrix zu dieser device_id gefunden."
+    },
+    "device_required": {
+      "message": "Es sind mehrere Matrizen eingerichtet – bitte device_id angeben."
+    }
+  },
+  "services": {
+    "switch": {
+      "name": "Eingang auf Ausgang schalten",
+      "description": "Schaltet einen Eingang (Nummer, Name oder „quad“) auf einen Ausgang (Nummer oder Name).",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Ziel-Matrix; optional, wenn nur eine eingerichtet ist."
+        },
+        "input": {
+          "name": "Eingang",
+          "description": "Eingangsnummer (1–4), dessen Name oder „quad“."
+        },
+        "output": {
+          "name": "Ausgang",
+          "description": "Ausgangsnummer (1–4) oder dessen Name."
+        }
+      }
+    },
+    "switch_all": {
+      "name": "Eingang auf alle Ausgänge schalten",
+      "description": "Schaltet einen Eingang auf alle Ausgänge.",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Ziel-Matrix; optional, wenn nur eine eingerichtet ist."
+        },
+        "input": {
+          "name": "Eingang",
+          "description": "Eingangsnummer (1–4), dessen Name oder „quad“."
+        }
+      }
+    },
+    "mirror": {
+      "name": "Spiegeln",
+      "description": "Eingang 1 → Ausgang 1, 2 → 2, 3 → 3, 4 → 4.",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Ziel-Matrix; optional, wenn nur eine eingerichtet ist."
+        }
+      }
+    },
+    "quad": {
+      "name": "Quad-Multiviewer",
+      "description": "Zeigt alle Eingänge gleichzeitig auf einem Ausgang (oder auf allen, wenn kein Ausgang angegeben ist). Nur HMA0505A60.",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Ziel-Matrix; optional, wenn nur eine eingerichtet ist."
+        },
+        "output": {
+          "name": "Ausgang",
+          "description": "Ausgangsnummer oder Name; leer lassen für alle Ausgänge."
+        }
+      }
+    },
+    "save_preset": {
+      "name": "Preset speichern",
+      "description": "Speichert das aktuelle Routing in Preset 1–8 (Befehl aus dem 8x8-Protokoll, nicht von jedem Modell unterstützt).",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Ziel-Matrix; optional, wenn nur eine eingerichtet ist."
+        },
+        "preset": {
+          "name": "Preset",
+          "description": "Speicherplatz 1–8."
+        }
+      }
+    },
+    "load_preset": {
+      "name": "Preset laden",
+      "description": "Ruft Preset 1–8 auf (Befehl aus dem 8x8-Protokoll, nicht von jedem Modell unterstützt).",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Ziel-Matrix; optional, wenn nur eine eingerichtet ist."
+        },
+        "preset": {
+          "name": "Preset",
+          "description": "Speicherplatz 1–8."
+        }
+      }
+    },
+    "set_buzzer": {
+      "name": "Tastenton ein/aus",
+      "description": "Schaltet den Tastenton der Matrix ein oder stumm (Befehl aus dem 8x8-Protokoll, nicht von jedem Modell unterstützt).",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Ziel-Matrix; optional, wenn nur eine eingerichtet ist."
+        },
+        "enabled": {
+          "name": "Eingeschaltet",
+          "description": "True = Ton an, False = stumm."
+        }
+      }
+    },
+    "send_raw": {
+      "name": "Rohbefehl senden",
+      "description": "Sendet einen beliebigen ASCII-Befehl (z. B. MT00SW0102NT) und fragt danach den Status ab.",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Ziel-Matrix; optional, wenn nur eine eingerichtet ist."
+        },
+        "command": {
+          "name": "Befehl",
+          "description": "ASCII-Befehl ohne Zeilenende."
+        }
+      }
+    },
+    "refresh": {
+      "name": "Status aktualisieren",
+      "description": "Fragt das aktuelle Routing von der Matrix ab.",
+      "fields": {
+        "device_id": {
+          "name": "Matrix",
+          "description": "Ziel-Matrix; optional, wenn nur eine eingerichtet ist."
+        }
+      }
+    }
+  }
+}

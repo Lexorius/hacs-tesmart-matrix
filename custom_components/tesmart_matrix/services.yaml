@@ -1,0 +1,117 @@
+switch:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: tesmart_matrix
+    input:
+      required: true
+      example: "Besprechungsraum"
+      selector:
+        text:
+    output:
+      required: true
+      example: "TV 1"
+      selector:
+        text:
+
+switch_all:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: tesmart_matrix
+    input:
+      required: true
+      example: "1"
+      selector:
+        text:
+
+mirror:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: tesmart_matrix
+
+quad:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: tesmart_matrix
+    output:
+      required: false
+      example: "TV 2"
+      selector:
+        text:
+
+save_preset:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: tesmart_matrix
+    preset:
+      required: true
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 8
+          mode: box
+
+load_preset:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: tesmart_matrix
+    preset:
+      required: true
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 8
+          mode: box
+
+set_buzzer:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: tesmart_matrix
+    enabled:
+      required: true
+      default: true
+      selector:
+        boolean:
+
+send_raw:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: tesmart_matrix
+    command:
+      required: true
+      example: "MT00RD0000NT"
+      selector:
+        text:
+
+refresh:
+  fields:
+    device_id:
+      required: false
+      selector:
+        device:
+          integration: tesmart_matrix

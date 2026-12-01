@@ -1,0 +1,145 @@
+# TESmart HDMI Matrix für Home Assistant
+
+[🇬🇧 English version](README.en.md)
+
+HACS-Integration zur Steuerung einer **TESmart HDMI-Matrix** (4x4, getestet gegen das
+Protokoll der **HMA0505A60**) aus Home Assistant – per **RS232** (serieller Port,
+USB-Adapter, UART des Hosts) oder per **TCP** (LAN-Port der Matrix oder ser2net).
+
+Die Besonderheit: Für jede Kombination **Eingang → Ausgang** legt die Integration einen
+eigenen **Button** an. Damit kann unter jeder HDMI-Dose im Raum ein Knopf liegen
+(Wandtablet, Dashboard, physischer Taster per Automation), der genau diese Dose auf
+„TV 1“ oder „TV 2“ schaltet.
+
+## Funktionen
+
+| Entity / Service | Beschreibung |
+|---|---|
+| `select.<matrix>_<ausgang>` | Quelle je Ausgang auswählen (Eingangsname oder „Quad“) |
+| `button.<matrix>_<eingang>_<ausgang>` | Schaltet genau diesen Eingang auf diesen Ausgang („Besprechungsraum → TV 1“) |
+| `button.<matrix>_<eingang>_alle_ausgange` | Eingang auf alle Ausgänge |
+| `button.<matrix>_quad_<ausgang>` | Quad-Multiviewer auf diesem Ausgang (HMA0505A60) |
+| `button.<matrix>_spiegeln` | 1→1, 2→2, 3→3, 4→4 |
+| `button.<matrix>_status_aktualisieren` | Routing neu abfragen |
+| `tesmart_matrix.switch` | Service: Eingang (Nummer/Name/`quad`) auf Ausgang (Nummer/Name) |
+| `tesmart_matrix.switch_all`, `mirror`, `quad` | Weitere Routing-Services |
+| `tesmart_matrix.save_preset` / `load_preset` | Presets 1–8 (Befehl aus dem 8x8-Protokoll) |
+| `tesmart_matrix.set_buzzer` | Tastenton an/aus (Befehl aus dem 8x8-Protokoll) |
+| `tesmart_matrix.send_raw` | Beliebigen ASCII-Befehl senden (Debugging) |
+
+Der Status wird zyklisch abgefragt (Standard 30 s) und zusätzlich live übernommen, wenn
+die Matrix von sich aus `LINK:`-Frames sendet (z. B. nach Tastendruck am Gerät).
+
+## Installation
+
+### HACS (empfohlen)
+
+1. HACS → Integrationen → ⋮ → *Benutzerdefinierte Repositories*
+2. `https://github.com/Lexorius/hacs-tesmart-matrix` als Kategorie **Integration** hinzufügen
+3. „TESmart HDMI Matrix“ installieren, Home Assistant neu starten
+
+### Manuell
+
+`custom_components/tesmart_matrix/` aus dem Release-ZIP nach
+`<config>/custom_components/tesmart_matrix/` kopieren und neu starten.
+
+## Einrichtung
+
+*Einstellungen → Geräte & Dienste → Integration hinzufügen → „TESmart HDMI Matrix“*
+
+1. **Verbindungsart** – Seriell oder TCP
+2. **Verbindung**
+   - Seriell: Port auswählen oder manuell eintragen (`/dev/ttyUSB0`,
+     `/dev/serial/by-id/usb-…`, UART z. B. `/dev/ttyAMA1`), Baudrate 9600
+   - TCP: Host/IP und Port (LAN-Port der Matrix: Standard `192.168.1.10:5000`;
+     ser2net-Bridge: deren Port)
+   - Anzahl Ein-/Ausgänge (Standard 4/4), Quad-Multiviewer ja/nein
+   - Die Verbindung wird sofort getestet (Statusabfrage `MT00RD0000NT`).
+3. **HDMI-Buchsen benennen** – z. B. Eingänge „Besprechungsraum“, „Rednerpult“, „Laptop“,
+   „Kamera“ und Ausgänge „TV 1“, „TV 2“, „Beamer“, „Flur“.
+
+Namen, Abfrageintervall und Button-Erzeugung lassen sich später unter *Konfigurieren*
+ändern; die Integration lädt danach neu.
+
+### Serielle Verkabelung
+
+Die Matrix hat einen RS232-Anschluss (3-polige Phoenix-Klemme bzw. DB9, je nach Modell):
+9600 Baud, 8 Datenbits, keine Parität, 1 Stoppbit, keine Flusskontrolle.
+Ein USB-RS232-Adapter am HA-Host reicht. Bei Home Assistant OS den Adapter
+bevorzugt über `/dev/serial/by-id/…` ansprechen, damit der Pfad nach einem Neustart
+stabil bleibt.
+
+Liegt die Matrix an einem anderen Rechner, lässt sich der Port mit **ser2net** ins
+Netz bringen und per TCP einbinden:
+
+```
+connection: &tesmart
+  accepter: tcp,5000
+  connector: serialdev,/dev/ttyUSB0,9600n81,local
+```
+
+## Beispiel: Knopf unter der HDMI-Dose
+
+Dashboard-Karte für die Dose „Besprechungsraum“ mit zwei Zielen:
+
+```yaml
+type: horizontal-stack
+cards:
+  - type: button
+    entity: button.tesmart_hdmi_matrix_besprechungsraum_tv_1
+    name: TV 1
+    icon: mdi:television
+    tap_action:
+      action: perform-action
+      perform_action: button.press
+      target:
+        entity_id: button.tesmart_hdmi_matrix_besprechungsraum_tv_1
+  - type: button
+    entity: button.tesmart_hdmi_matrix_besprechungsraum_tv_2
+    name: TV 2
+    icon: mdi:television
+```
+
+Automation mit physischem Taster (z. B. Zigbee):
+
+```yaml
+triggers:
+  - trigger: device
+    # … Taster „Einzelklick“ …
+actions:
+  - action: tesmart_matrix.switch
+    data:
+      input: Besprechungsraum
+      output: TV 1
+```
+
+Jeder Routing-Button hat das Attribut `active: true`, wenn genau dieses Routing gerade
+anliegt – praktisch zum Einfärben der Karte.
+
+## Protokoll
+
+Siehe `custom_components/tesmart_matrix/protocol.py`. Kurzfassung (ASCII, ohne Zeilenende):
+
+| Befehl | Bedeutung |
+|---|---|
+| `MT00SWXXYYNT` | Eingang XX → Ausgang YY (zweistellig) |
+| `MT00SWXX00NT` | Eingang XX → alle Ausgänge |
+| `MT00SW0000NT` | Spiegeln 1→1, 2→2 … |
+| `MT00SW0Y0+NT` | Ausgang Y → Quad-Multiviewer (HMA0505A60) |
+| `MT00SW000+NT` | Alle Ausgänge → Quad-Multiviewer |
+| `MT00RD0000NT` | Status abfragen → Antwort `LINK:OYIX;END` je Ausgang (`X` = `+` bei Quad) |
+
+Presets (`MT00RD01XXNT` / `MT00SV00XXNT`) und Buzzer (`MT00BZEN0xNT`) stammen aus dem
+8x8-Protokoll und sind nicht für jedes 4x4-Modell dokumentiert.
+
+## Entwicklung
+
+```bash
+./scripts/build.sh            # ruff --fix → dist/tesmart_matrix.zip
+./scripts/check-manifest.sh   # hassfest-ähnlicher Manifest-Check
+./scripts/bump-version.sh patch --release
+```
+
+## Lizenz
+
+MIT
