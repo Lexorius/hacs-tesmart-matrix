@@ -17,10 +17,10 @@ from homeassistant.helpers.selector import (
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
-    SelectOptionDict,
     SelectSelector,
     SelectSelectorConfig,
     SelectSelectorMode,
+    SerialPortSelector,
     TextSelector,
     TextSelectorConfig,
 )
@@ -79,21 +79,6 @@ GEOMETRY_SCHEMA = {
 }
 
 
-def _list_serial_ports() -> list[tuple[str, str]]:
-    """Verfügbare serielle Ports ermitteln (blockierend, im Executor aufrufen)."""
-    ports: list[tuple[str, str]] = []
-    try:
-        from serial.tools import list_ports
-
-        for info in list_ports.comports(include_links=True):
-            label = info.device
-            if info.description and info.description != "n/a":
-                label = f"{info.device} – {info.description}"
-            ports.append((info.device, label))
-    except Exception as err:  # noqa: BLE001
-        _LOGGER.debug("Serial port listing failed: %s", err)
-    return ports
-
 
 async def _async_test_connection(hass: HomeAssistant, data: dict[str, Any]) -> str | None:
     """Verbindung testen; gibt Fehlerschlüssel oder None (ok) zurück."""
@@ -108,10 +93,10 @@ async def _async_test_connection(hass: HomeAssistant, data: dict[str, Any]) -> s
         await matrix.connect()
         await matrix.query_status()
     except TesmartConnectionError as err:
-        _LOGGER.warning("TESmart connection test failed for %s: %s", url, err)
+        _LOGGER.warning("TESmart connection test failed for %s: %s", matrix.display_url, err)
         return "cannot_connect"
     except TesmartTimeoutError:
-        _LOGGER.warning("TESmart matrix at %s did not answer status request", url)
+        _LOGGER.warning("TESmart matrix at %s did not answer status request", matrix.display_url)
         return "no_response"
     finally:
         await matrix.disconnect()
@@ -197,7 +182,7 @@ class TesmartConfigFlow(ConfigFlow, domain=DOMAIN):
                 CONF_MULTIVIEWER: bool(user_input[CONF_MULTIVIEWER]),
                 CONF_MODEL: str(user_input.get(CONF_MODEL) or DEFAULT_MODEL).strip(),
             }
-            await self.async_set_unique_id(f"serial:{data[CONF_SERIAL_PORT]}")
+            await self.async_set_unique_id(f"serial:{data[CONF_SERIAL_PORT].split('?', 1)[0]}")
             self._abort_if_unique_id_configured()
             error = await _async_test_connection(self.hass, data)
             if error:
@@ -206,14 +191,9 @@ class TesmartConfigFlow(ConfigFlow, domain=DOMAIN):
                 self._data = data
                 return await self.async_step_names()
 
-        ports = await self.hass.async_add_executor_job(_list_serial_ports)
-        options = [SelectOptionDict(value=dev, label=label) for dev, label in ports]
-        default_port = user_input.get(CONF_SERIAL_PORT) if user_input else (ports[0][0] if ports else "/dev/ttyUSB0")
         schema = vol.Schema(
             {
-                vol.Required(CONF_SERIAL_PORT, default=default_port): SelectSelector(
-                    SelectSelectorConfig(options=options, custom_value=True, mode=SelectSelectorMode.DROPDOWN)
-                ),
+                vol.Required(CONF_SERIAL_PORT): SerialPortSelector(),
                 vol.Required(CONF_BAUDRATE, default=DEFAULT_BAUDRATE): NumberSelector(
                     NumberSelectorConfig(min=1200, max=115200, step=1, mode=NumberSelectorMode.BOX)
                 ),

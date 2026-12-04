@@ -6,7 +6,8 @@
 
 HACS-Integration zur Steuerung einer **TESmart HDMI-Matrix** (4x4, getestet gegen das
 Protokoll der **HMA0404A60**) aus Home Assistant – per **RS232** (serieller Port,
-USB-Adapter, UART des Hosts) oder per **TCP** (LAN-Port der Matrix oder ser2net).
+USB-Adapter, UART des Hosts, **Home Assistant Connect AUX-2**) oder per **TCP**
+(LAN-Port der Matrix oder ser2net). Benötigt Home Assistant 2026.11 oder neuer.
 
 Die Besonderheit: Für jede Kombination **Eingang → Ausgang** legt die Integration einen
 eigenen **Button** an. Damit kann unter jeder HDMI-Dose im Raum ein Knopf liegen
@@ -51,8 +52,11 @@ die Matrix von sich aus `LINK:`-Frames sendet (z. B. nach Tastendruck am Gerät)
 
 1. **Verbindungsart** – Seriell oder TCP
 2. **Verbindung**
-   - Seriell: Port auswählen oder manuell eintragen (`/dev/ttyUSB0`,
-     `/dev/serial/by-id/usb-…`, UART z. B. `/dev/ttyAMA1`), Baudrate 9600
+   - Seriell: Port aus der HA-Liste wählen – lokale Ports (`/dev/ttyUSB0`,
+     `/dev/serial/by-id/usb-…`, UART z. B. `/dev/ttyAMA1`) und die RS-232-Ports eines
+     Home Assistant Connect AUX-2 (ESPHome-Serial-Proxy) –, Baudrate 9600.
+     Auf der Geräteseite des AUX-2 erscheint die Integration auch unter
+     „Ein Gerät über serielle Schnittstelle steuern“.
    - TCP: Host/IP und Port (LAN-Port der Matrix: Standard `192.168.1.10:5000`;
      ser2net-Bridge: deren Port)
    - Anzahl Ein-/Ausgänge (Standard 4/4), Quad-Multiviewer ja/nein

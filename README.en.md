@@ -6,7 +6,8 @@
 
 HACS integration that controls a **TESmart HDMI matrix** (4x4, built against the
 **HMA0404A60** protocol) from Home Assistant over **RS232** (serial port, USB adapter,
-host UART) or **TCP** (the matrix's LAN port or a ser2net bridge).
+host UART, **Home Assistant Connect AUX-2**) or **TCP** (the matrix's LAN port or a
+ser2net bridge). Requires Home Assistant 2026.11 or newer.
 
 The special part: the integration creates one **button per input → output pair**, so a
 wall tablet or dashboard can show a "TV 1" / "TV 2" button right under each HDMI wall
@@ -42,8 +43,9 @@ Or copy `custom_components/tesmart_matrix/` from the release ZIP into your confi
 *Settings → Devices & services → Add integration → "TESmart HDMI Matrix"*
 
 1. **Connection type** – serial or TCP
-2. **Connection** – serial port (`/dev/ttyUSB0`, `/dev/serial/by-id/…`, `/dev/ttyAMA1`)
-   at 9600 baud, or host/port (matrix LAN default `192.168.1.10:5000`, or your ser2net
+2. **Connection** – serial port picked from HA's list (local ports such as `/dev/ttyUSB0`,
+   `/dev/serial/by-id/…`, `/dev/ttyAMA1`, and the RS-232 ports of a Home Assistant
+   Connect AUX-2 serial proxy) at 9600 baud, or host/port (matrix LAN default `192.168.1.10:5000`, or your ser2net
    port). Number of inputs/outputs (default 4/4) and whether a quad multiviewer exists.
    The connection is tested immediately with a status request.
 3. **Name the HDMI sockets** – e.g. inputs "Meeting room", "Lectern", "Laptop", "Camera"

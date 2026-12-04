@@ -87,6 +87,11 @@ class TesmartMatrix:
         return self._url
 
     @property
+    def display_url(self) -> str:
+        """URL ohne Query-String – ESPHome-Proxy-URLs tragen dort den API-Key."""
+        return self._url.split("?", 1)[0]
+
+    @property
     def connected(self) -> bool:
         """True, solange Reader/Writer offen sind."""
         return self._writer is not None and not self._writer.is_closing()
@@ -111,24 +116,20 @@ class TesmartMatrix:
         """Verbindung öffnen und Lese-Task starten."""
         if self.connected:
             return
-        # Import hier, damit das reine Protokoll ohne pyserial testbar bleibt.
-        import serial_asyncio_fast
+        # Import hier, damit das reine Protokoll ohne serialx testbar bleibt.
+        # serialx öffnet lokale Ports, socket://-URLs und ESPHome-Serial-Proxys
+        # (Home Assistant Connect AUX-2, esphome-hass://…).
+        import serialx
 
-        _LOGGER.debug("Connecting to TESmart matrix at %s", self._url)
+        _LOGGER.debug("Connecting to TESmart matrix at %s", self.display_url)
         try:
             self._reader, self._writer = await asyncio.wait_for(
-                serial_asyncio_fast.open_serial_connection(
-                    url=self._url,
-                    baudrate=self._baudrate,
-                    bytesize=8,
-                    parity="N",
-                    stopbits=1,
-                ),
+                serialx.open_serial_connection(self._url, baudrate=self._baudrate),
                 CONNECT_TIMEOUT,
             )
         except Exception as err:  # noqa: BLE001 — SerialException, OSError, Timeout, ValueError
             self._reader = self._writer = None
-            raise TesmartConnectionError(f"Cannot open {self._url}: {err}") from err
+            raise TesmartConnectionError(f"Cannot open {self.display_url}: {err}") from err
 
         self._read_task = asyncio.create_task(self._read_loop(), name="tesmart_matrix_reader")
 
@@ -157,7 +158,7 @@ class TesmartMatrix:
             while True:
                 data = await self._reader.read(READ_CHUNK)
                 if not data:
-                    _LOGGER.warning("TESmart matrix %s: connection closed by peer", self._url)
+                    _LOGGER.warning("TESmart matrix %s: connection closed by peer", self.display_url)
                     break
                 buffer += data
                 links, buffer = parse_link_frames(buffer)
@@ -168,7 +169,7 @@ class TesmartMatrix:
         except asyncio.CancelledError:
             raise
         except Exception as err:  # noqa: BLE001
-            _LOGGER.warning("TESmart matrix %s: read error: %s", self._url, err)
+            _LOGGER.warning("TESmart matrix %s: read error: %s", self.display_url, err)
         finally:
             writer, self._writer = self._writer, None
             self._reader = None
@@ -273,4 +274,4 @@ class TesmartMatrix:
         await self.send_raw(cmd_led_timeout(seconds))
 
     def __repr__(self) -> str:  # pragma: no cover
-        return f"<TesmartMatrix {self._url} {self.inputs}x{self.outputs} connected={self.connected}>"
+        return f"<TesmartMatrix {self.display_url} {self.inputs}x{self.outputs} connected={self.connected}>"

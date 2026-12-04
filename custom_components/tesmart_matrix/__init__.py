@@ -179,7 +179,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: TesmartConfigEntry) -> b
     try:
         await matrix.connect()
     except TesmartConnectionError as err:
-        raise ConfigEntryNotReady(f"Cannot connect to TESmart matrix at {url}: {err}") from err
+        raise ConfigEntryNotReady(f"Cannot connect to TESmart matrix at {matrix.display_url}: {err}") from err
 
     coordinator = TesmartCoordinator(hass, entry, matrix)
     try:
