@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Verbindungsart",
-        "description": "Wie ist die Matrix angeschlossen? Seriell: RS232-Port der Matrix über USB-Adapter oder UART des Hosts. TCP: LAN-Port der Matrix (Standard-Port 5000) oder eine Seriell-Netzwerk-Brücke (ser2net).",
+        "description": "Wie ist die Matrix angeschlossen? Seriell: RS232-Port der Matrix über USB-Adapter, UART des Hosts oder einen Home Assistant Connect AUX-2. TCP: LAN-Port der Matrix (Standard-Port 5000) oder eine Seriell-Netzwerk-Brücke (ser2net).",
         "data": {
           "connection_type": "Verbindung"
         }
@@ -147,7 +147,7 @@
   "selector": {
     "connection_type": {
       "options": {
-        "serial": "Seriell (RS232 / USB-Adapter / UART)",
+        "serial": "Seriell (RS232 / USB-Adapter / UART / Connect AUX-2)",
         "tcp": "TCP (LAN-Port oder ser2net)"
       }
     }

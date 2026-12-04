@@ -4,7 +4,7 @@
     "step": {
       "user": {
         "title": "Connection type",
-        "description": "How is the matrix connected? Serial: RS232 port of the matrix via USB adapter or the host's UART. TCP: the matrix's own LAN port (default port 5000) or a serial-to-network bridge (ser2net).",
+        "description": "How is the matrix connected? Serial: RS232 port of the matrix via USB adapter, the host's UART or a Home Assistant Connect AUX-2. TCP: the matrix's own LAN port (default port 5000) or a serial-to-network bridge (ser2net).",
         "data": {
           "connection_type": "Connection"
         }
@@ -147,7 +147,7 @@
   "selector": {
     "connection_type": {
       "options": {
-        "serial": "Serial (RS232 / USB adapter / UART)",
+        "serial": "Serial (RS232 / USB adapter / UART / Connect AUX-2)",
         "tcp": "TCP (LAN port or ser2net)"
       }
     }
