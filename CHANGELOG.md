@@ -6,8 +6,9 @@
 - Serielle Verbindung über `serialx` statt pyserial: damit funktionieren die RS-232-Ports
   des Home Assistant Connect AUX-2 (ESPHome-Serial-Proxy) und lokale Ports gleichermaßen.
 - Portauswahl über den HA-eigenen Serial-Port-Selector (listet auch AUX-2-Ports).
-- Manifest: `connectivity: ["serial"]` – die Integration erscheint auf der AUX-2-Geräteseite
-  unter „Ein Gerät über serielle Schnittstelle steuern“.
+- Manifest: `connectivity: ["serial"]` (Verbindungsfilter im Integrations-Dialog). Der
+  AUX-2-Assistent „Ein Gerät über serielle Schnittstelle steuern“ listet grundsätzlich nur
+  Core-Integrationen, Custom-Integrationen werden dort von HA ausgefiltert.
 - Mindestversion Home Assistant 2026.11.
 - Modellbezeichnung HMA0404A60 (vorher fälschlich HMA0505A60).
 

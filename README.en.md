@@ -45,7 +45,9 @@ Or copy `custom_components/tesmart_matrix/` from the release ZIP into your confi
 1. **Connection type** – serial or TCP
 2. **Connection** – serial port picked from HA's list (local ports such as `/dev/ttyUSB0`,
    `/dev/serial/by-id/…`, `/dev/ttyAMA1`, and the RS-232 ports of a Home Assistant
-   Connect AUX-2 serial proxy) at 9600 baud, or host/port (matrix LAN default `192.168.1.10:5000`, or your ser2net
+   Connect AUX-2 serial proxy) at 9600 baud, or host/port. Note: the AUX-2 device
+   page's "Control a device over serial" wizard only lists core integrations (a generated
+   list in HA), never custom ones, so always start from *Add integration* (matrix LAN default `192.168.1.10:5000`, or your ser2net
    port). Number of inputs/outputs (default 4/4) and whether a quad multiviewer exists.
    The connection is tested immediately with a status request.
 3. **Name the HDMI sockets** – e.g. inputs "Meeting room", "Lectern", "Laptop", "Camera"

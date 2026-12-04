@@ -55,8 +55,10 @@ die Matrix von sich aus `LINK:`-Frames sendet (z. B. nach Tastendruck am Gerät)
    - Seriell: Port aus der HA-Liste wählen – lokale Ports (`/dev/ttyUSB0`,
      `/dev/serial/by-id/usb-…`, UART z. B. `/dev/ttyAMA1`) und die RS-232-Ports eines
      Home Assistant Connect AUX-2 (ESPHome-Serial-Proxy) –, Baudrate 9600.
-     Auf der Geräteseite des AUX-2 erscheint die Integration auch unter
-     „Ein Gerät über serielle Schnittstelle steuern“.
+     Hinweis: Der Assistent „Ein Gerät über serielle Schnittstelle steuern“ auf der
+     AUX-2-Geräteseite listet nur Core-Integrationen (fest generierte Liste in HA),
+     Custom-Integrationen nie. Deshalb immer über *Integration hinzufügen* gehen;
+     der AUX-2-Port steht dann in der Portliste.
    - TCP: Host/IP und Port (LAN-Port der Matrix: Standard `192.168.1.10:5000`;
      ser2net-Bridge: deren Port)
    - Anzahl Ein-/Ausgänge (Standard 4/4), Quad-Multiviewer ja/nein
