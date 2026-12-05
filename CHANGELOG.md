@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1] — 2026-12-05
+
+### Geändert
+- Antwortet die Matrix beim Verbindungstest nicht, nennt die Warnung im Log jetzt, ob gar
+  keine Daten ankamen oder welche Rohbytes ohne gültigen `LINK`-Frame empfangen wurden.
+  Empfangene Datenblöcke stehen zusätzlich im Debug-Log.
+
 ## [0.2.0] — 2026-12-04
 
 ### Geändert
