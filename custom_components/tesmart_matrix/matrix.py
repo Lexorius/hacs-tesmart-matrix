@@ -29,6 +29,7 @@ CONNECT_TIMEOUT = 10.0
 STATUS_TIMEOUT = 3.0
 READ_CHUNK = 256
 MAX_BUFFER = 4096
+RX_DIAG_BYTES = 128  # so viele Rohbytes merken wir uns für Fehlermeldungen
 
 StateCallback = Callable[[dict[int, InputRef]], None]
 
@@ -79,6 +80,9 @@ class TesmartMatrix:
         self._status_seen: set[int] = set()
         self._status_event = asyncio.Event()
         self._callbacks: list[StateCallback] = []
+        # Rohdaten seit der letzten Statusabfrage (nur für die Diagnose).
+        self._rx_diag = b""
+        self._rx_count = 0
 
     # ── Eigenschaften ───────────────────────────────────────────────────────
     @property
@@ -160,6 +164,9 @@ class TesmartMatrix:
                 if not data:
                     _LOGGER.warning("TESmart matrix %s: connection closed by peer", self.display_url)
                     break
+                _LOGGER.debug("TESmart ← %r", data)
+                self._rx_count += len(data)
+                self._rx_diag = (self._rx_diag + data)[-RX_DIAG_BYTES:]
                 buffer += data
                 links, buffer = parse_link_frames(buffer)
                 if len(buffer) > MAX_BUFFER:
@@ -218,12 +225,18 @@ class TesmartMatrix:
         """Status abfragen und auf die Antwort für alle Ausgänge warten."""
         self._status_seen.clear()
         self._status_event.clear()
+        self._rx_diag = b""
+        self._rx_count = 0
         await self.send_raw(cmd_status())
         try:
             await asyncio.wait_for(self._status_event.wait(), timeout)
         except asyncio.TimeoutError as err:
             if not self._status_seen:
-                raise TesmartTimeoutError("No status reply from matrix") from err
+                if self._rx_count:
+                    detail = f"received {self._rx_count} bytes without a LINK frame: {self._rx_diag!r}"
+                else:
+                    detail = "received no data at all"
+                raise TesmartTimeoutError(f"No status reply from matrix ({detail})") from err
             _LOGGER.debug(
                 "Partial status reply (%d of %d outputs)", len(self._status_seen), self.outputs
             )

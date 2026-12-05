@@ -95,8 +95,10 @@ async def _async_test_connection(hass: HomeAssistant, data: dict[str, Any]) -> s
     except TesmartConnectionError as err:
         _LOGGER.warning("TESmart connection test failed for %s: %s", matrix.display_url, err)
         return "cannot_connect"
-    except TesmartTimeoutError:
-        _LOGGER.warning("TESmart matrix at %s did not answer status request", matrix.display_url)
+    except TesmartTimeoutError as err:
+        _LOGGER.warning(
+            "TESmart matrix at %s did not answer status request: %s", matrix.display_url, err
+        )
         return "no_response"
     finally:
         await matrix.disconnect()
