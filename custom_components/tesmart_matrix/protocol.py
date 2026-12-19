@@ -32,7 +32,10 @@ QUAD: Final = "quad"
 
 InputRef = int | str  # Eingangsnummer (1..n) oder QUAD
 
-_LINK_RE: Final = re.compile(rb"LINK:O(\d{1,2})I(\d{1,2}|\+);END")
+# Ein Frame enthält ein oder mehrere Paare: "LINK:O1I1;END" (8x8-Doku) oder
+# "LINK:O1I1;O2I+;O3I1;O4I+;END" (HMA0404A60, am Gerät gemessen).
+_LINK_RE: Final = re.compile(rb"LINK:((?:O\d{1,2}I(?:\d{1,2}|\+);)+)END")
+_PAIR_RE: Final = re.compile(rb"O(\d{1,2})I(\d{1,2}|\+);")
 
 
 class TesmartProtocolError(ValueError):
@@ -118,7 +121,7 @@ def cmd_for_input(input_ref: InputRef, output_no: int | None, max_ports: int = 1
 
 
 def parse_link_frames(buffer: bytes) -> tuple[dict[int, InputRef], bytes]:
-    """Alle vollständigen ``LINK:OYIX;END``-Frames aus ``buffer`` lesen.
+    """Alle vollständigen ``LINK:…;END``-Frames aus ``buffer`` lesen.
 
     Rückgabe: (Zuordnung Ausgang → Eingang, unverarbeiteter Rest).
     Datenmüll vor dem ersten Frame wird verworfen; ein unvollständiger
@@ -127,9 +130,8 @@ def parse_link_frames(buffer: bytes) -> tuple[dict[int, InputRef], bytes]:
     links: dict[int, InputRef] = {}
     last_end = 0
     for match in _LINK_RE.finditer(buffer):
-        output_no = int(match.group(1))
-        raw_input = match.group(2)
-        links[output_no] = QUAD if raw_input == b"+" else int(raw_input)
+        for output_raw, raw_input in _PAIR_RE.findall(match.group(1)):
+            links[int(output_raw)] = QUAD if raw_input == b"+" else int(raw_input)
         last_end = match.end()
 
     rest = buffer[last_end:]

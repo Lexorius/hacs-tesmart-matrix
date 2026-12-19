@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2] — 2026-12-19
+
+### Behoben
+- Statusantwort der HMA0404A60 wird jetzt erkannt: das Gerät schickt alle Ausgänge in
+  einem Frame (`LINK:O1I1;O2I+;O3I1;O4I+;END`) statt je Ausgang `LINK:OYIX;END`.
+  Beide Formate werden verarbeitet. Am Gerät über Home Assistant Connect AUX-2 bestätigt.
+
 ## [0.2.1] — 2026-12-05
 
 ### Geändert

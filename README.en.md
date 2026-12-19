@@ -63,7 +63,7 @@ control.
 See `custom_components/tesmart_matrix/protocol.py`. ASCII commands without line ending:
 `MT00SWXXYYNT` (input XX → output YY), `MT00SWXX00NT` (input to all), `MT00SW0000NT`
 (mirror), `MT00SW0Y0+NT` / `MT00SW000+NT` (quad multiviewer), `MT00RD0000NT` (status,
-answered by `LINK:OYIX;END` per output, `X` = `+` for quad view).
+answered by one frame `LINK:O1I1;O2I+;O3I1;O4I+;END` covering all outputs, `+` = quad view).
 
 ## License
 
