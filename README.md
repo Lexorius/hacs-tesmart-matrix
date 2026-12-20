@@ -4,10 +4,11 @@
 
 [🇬🇧 English version](README.en.md)
 
-HACS-Integration zur Steuerung einer **TESmart HDMI-Matrix** (4x4, getestet gegen das
-Protokoll der **HMA0404A60**) aus Home Assistant – per **RS232** (serieller Port,
-USB-Adapter, UART des Hosts, **Home Assistant Connect AUX-2**) oder per **TCP**
-(LAN-Port der Matrix oder ser2net). Benötigt Home Assistant 2026.11 oder neuer.
+HACS-Integration zur Steuerung einer **TESmart HDMI-Matrix** aus Home Assistant – per
+**RS232** (serieller Port, USB-Adapter, UART des Hosts, **Home Assistant Connect AUX-2**)
+oder per **TCP** (LAN-Port der Matrix oder ser2net). Am Gerät getestet mit der
+**HMA0404A60** (4x4 mit Quad-Multiviewer) über den RS-232-Port eines Connect AUX-2.
+Benötigt Home Assistant 2026.11 oder neuer.
 
 Die Besonderheit: Für jede Kombination **Eingang → Ausgang** legt die Integration einen
 eigenen **Button** an. Damit kann unter jeder HDMI-Dose im Raum ein Knopf liegen
@@ -32,6 +33,10 @@ eigenen **Button** an. Damit kann unter jeder HDMI-Dose im Raum ein Knopf liegen
 
 Der Status wird zyklisch abgefragt (Standard 30 s) und zusätzlich live übernommen, wenn
 die Matrix von sich aus `LINK:`-Frames sendet (z. B. nach Tastendruck am Gerät).
+
+**Am Gerät bestätigt** (HMA0404A60): Schalten, Eingang auf alle, Statusabfrage,
+Quad-Multiviewer je Ausgang. **Nicht bestätigt:** Presets und Buzzer – die Befehle
+stammen aus dem 8x8-Protokoll und sind deshalb nur als Services vorhanden.
 
 ## Installation
 
@@ -90,11 +95,24 @@ Namen, Abfrageintervall und Button-Erzeugung lassen sich später unter *Konfigur
 
 ### Serielle Verkabelung
 
-Die Matrix hat einen RS232-Anschluss (3-polige Phoenix-Klemme bzw. DB9, je nach Modell):
-9600 Baud, 8 Datenbits, keine Parität, 1 Stoppbit, keine Flusskontrolle.
-Ein USB-RS232-Adapter am HA-Host reicht. Bei Home Assistant OS den Adapter
-bevorzugt über `/dev/serial/by-id/…` ansprechen, damit der Pfad nach einem Neustart
-stabil bleibt.
+Die Matrix hat einen RS232-Anschluss (DB9 bei der HMA0404A60, bei anderen Modellen
+auch 3-polige Phoenix-Klemme): 9600 Baud, 8 Datenbits, keine Parität, 1 Stoppbit,
+keine Flusskontrolle. Ein USB-RS232-Adapter am HA-Host reicht. Bei Home Assistant OS
+den Adapter bevorzugt über `/dev/serial/by-id/…` ansprechen, damit der Pfad nach einem
+Neustart stabil bleibt.
+
+**Home Assistant Connect AUX-2:** Die beiden RS-232-Buchsen des AUX-2 sind
+3,5-mm-Klinke. Bewährte Belegung Klinke → DB9 der Matrix:
+
+| Klinke | DB9 |
+|---|---|
+| Tip | Pin 2 |
+| Ring | Pin 3 |
+| Sleeve | Pin 5 (GND) |
+
+Antwortet die Matrix nicht, den TX/RX-Schalter neben der AUX-2-Buchse umlegen; damit
+sind beide Belegungen abgedeckt, ohne das Kabel zu ändern. Der AUX-2-Port erscheint
+in der Portauswahl der Integration als ESPHome-Serial-Proxy.
 
 Liegt die Matrix an einem anderen Rechner, lässt sich der Port mit **ser2net** ins
 Netz bringen und per TCP einbinden:
@@ -156,6 +174,11 @@ Siehe `custom_components/tesmart_matrix/protocol.py`. Kurzfassung (ASCII, ohne Z
 | `MT00SW0+00NT` | Alle Ausgänge → Quad-Multiviewer |
 | `MT00RD0000NT` | Status abfragen → Antwort `LINK:O1I1;O2I+;O3I1;O4I+;END` (ein Frame für alle Ausgänge, `+` = Quad) |
 
+Hinweis zu Quad: Das TESmart-Handbuch (HMA404-L23) druckt zusätzlich die Form
+`MT00SW0Y0+NT` / `MT00SW000+NT` ab. Diese ignoriert das Gerät; nur `+` an der
+Eingangsposition schaltet (am Gerät geprüft). Am Frontpanel wird Quad als Eingang „0“
+angezeigt.
+
 Presets (`MT00RD01XXNT` / `MT00SV00XXNT`) und Buzzer (`MT00BZEN0xNT`) stammen aus dem
 8x8-Protokoll und sind nicht für jedes 4x4-Modell dokumentiert.
 
@@ -166,6 +189,8 @@ Presets (`MT00RD01XXNT` / `MT00SV00XXNT`) und Buzzer (`MT00BZEN0xNT`) stammen au
 ./scripts/check-manifest.sh   # hassfest-ähnlicher Manifest-Check
 ./scripts/bump-version.sh patch --release
 ```
+
+Änderungen je Version stehen in [CHANGELOG.md](CHANGELOG.md).
 
 ## Lizenz
 
