@@ -46,6 +46,25 @@ die Matrix von sich aus `LINK:`-Frames sendet (z. B. nach Tastendruck am Gerät)
 `custom_components/tesmart_matrix/` aus dem Release-ZIP nach
 `<config>/custom_components/tesmart_matrix/` kopieren und neu starten.
 
+## Dashboard-Karte (Kreuzschiene)
+
+Die Integration bringt die Karte `custom:tesmart-matrix-card` mit und trägt sie beim
+Start selbst als Dashboard-Ressource ein (Lovelace im Storage-Modus, Standard). Zeilen
+sind die Eingänge, Spalten die Ausgänge, die aktive Route ist markiert, ein Klick auf
+eine Zelle schaltet den Eingang auf den Ausgang.
+
+```yaml
+type: custom:tesmart-matrix-card
+title: Besprechungsraum
+# optional:
+# entities: [select.tesmart_hdmi_matrix_tv_1, select.tesmart_hdmi_matrix_tv_2]
+# transpose: true   # Ausgänge als Zeilen
+```
+
+Ohne `entities` nimmt die Karte alle Select-Entities der Integration. Bei Lovelace im
+YAML-Modus die Ressource `/tesmart_matrix/tesmart-matrix-card.js` (Typ Modul) selbst
+eintragen.
+
 ## Einrichtung
 
 *Einstellungen → Geräte & Dienste → Integration hinzufügen → „TESmart HDMI Matrix“*

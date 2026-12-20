@@ -44,6 +44,7 @@ from .const import (
     SERVICE_SWITCH_ALL,
 )
 from .coordinator import TesmartConfigEntry, TesmartCoordinator
+from .frontend import async_register_card
 from .matrix import TesmartConnectionError, TesmartError, TesmartMatrix, build_url
 from .protocol import QUAD
 
@@ -163,6 +164,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     ):
         if not hass.services.has_service(DOMAIN, name):
             hass.services.async_register(DOMAIN, name, handler, schema=schema)
+    await async_register_card(hass)
     return True
 
 

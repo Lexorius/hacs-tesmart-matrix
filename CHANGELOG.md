@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0] — 2026-12-20
+
+### Hinzugefügt
+- Lovelace-Karte `custom:tesmart-matrix-card`: Kreuzschiene Eingänge × Ausgänge als
+  klickbare Tabelle, aktive Route markiert, Klick schaltet. Wird von der Integration
+  mitgeliefert und automatisch als Dashboard-Ressource eingetragen (Storage-Modus).
+
 ## [0.2.2] — 2026-12-19
 
 ### Behoben

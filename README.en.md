@@ -38,6 +38,24 @@ HACS → Integrations → ⋮ → *Custom repositories* → add
 `https://github.com/Lexorius/hacs-tesmart-matrix` as **Integration**, install, restart.
 Or copy `custom_components/tesmart_matrix/` from the release ZIP into your config.
 
+## Dashboard card (crosspoint grid)
+
+The integration ships the card `custom:tesmart-matrix-card` and registers it as a
+dashboard resource on startup (Lovelace storage mode, the default). Rows are inputs,
+columns are outputs, the active route is highlighted, clicking a cell routes that input
+to that output.
+
+```yaml
+type: custom:tesmart-matrix-card
+title: Meeting room
+# optional:
+# entities: [select.tesmart_hdmi_matrix_tv_1, select.tesmart_hdmi_matrix_tv_2]
+# transpose: true   # outputs as rows
+```
+
+Without `entities` the card uses every select entity of the integration. With Lovelace
+in YAML mode, add the resource `/tesmart_matrix/tesmart-matrix-card.js` (module) yourself.
+
 ## Setup
 
 *Settings → Devices & services → Add integration → "TESmart HDMI Matrix"*
