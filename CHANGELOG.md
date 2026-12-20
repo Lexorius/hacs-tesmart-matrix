@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1] — 2026-12-20
+
+### Behoben
+- Quad-Multiviewer-Befehl: die Matrix ignoriert die im Handbuch (Zeile 5) abgedruckte Form
+  `MT00SW0Y0+NT`. Gesendet wird jetzt `MT00SW0+0YNT` bzw. `MT00SW0+00NT`, also `+` an der
+  Eingangsposition wie in Zeile 3 der Befehlstabelle und in der Statusantwort `OYI+`.
+
 ## [0.3.0] — 2026-12-20
 
 ### Hinzugefügt

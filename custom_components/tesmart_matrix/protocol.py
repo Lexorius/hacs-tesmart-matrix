@@ -11,8 +11,8 @@ Befehle (PC → Matrix), alle ASCII, ohne Zeilenende:
     MT00SWXX00NT   Eingang XX auf alle Ausgänge
     MT00SWXXYYNT   Eingang XX auf Ausgang YY (zweistellig, 01..)
     MT00RD0000NT   Status abfragen
-    MT00SW0Y0+NT   Ausgang Y in den Quad-Multiviewer-Modus (HMA0404A60)
-    MT00SW000+NT   Alle Ausgänge in den Quad-Multiviewer-Modus
+    MT00SW0+0YNT   Ausgang Y in den Quad-Multiviewer-Modus (HMA0404A60)
+    MT00SW0+00NT   Alle Ausgänge in den Quad-Multiviewer-Modus
     MT00RD01XXNT   Preset XX laden      (8x8-Protokoll)
     MT00SV00XXNT   Preset XX speichern  (8x8-Protokoll)
     MT00BZEN01NT   Buzzer stumm         (8x8-Protokoll)
@@ -74,15 +74,17 @@ def cmd_status() -> bytes:
 def cmd_quad(output_no: int, max_ports: int = 9) -> bytes:
     """Ausgang ``output_no`` in den Quad-Multiviewer-Modus (HMA0404A60).
 
-    Das Handbuch dokumentiert die Form ``MT00SW0Y0+NT`` mit einstelligem Y.
+    Das Handbuch (HMA404-L23) nennt in Zeile 5 ``MT00SW0Y0+NT``, erlaubt aber in
+    Zeile 3 ``+`` als Eingang XX. Nur die Form ``0+`` an der Eingangsposition
+    passt zum Schaltbefehl und zur Statusantwort ``OYI+``; ``0Y0+`` ignoriert das Gerät.
     """
     _check_port(output_no, max_ports, "output")
-    return f"MT00SW0{output_no}0+NT".encode("ascii")
+    return f"MT00SW0+{output_no:02d}NT".encode("ascii")
 
 
 def cmd_quad_all() -> bytes:
     """Alle Ausgänge in den Quad-Multiviewer-Modus (HMA0404A60)."""
-    return b"MT00SW000+NT"
+    return b"MT00SW0+00NT"
 
 
 def cmd_load_preset(preset_no: int) -> bytes:

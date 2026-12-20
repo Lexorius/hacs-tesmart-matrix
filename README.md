@@ -152,8 +152,8 @@ Siehe `custom_components/tesmart_matrix/protocol.py`. Kurzfassung (ASCII, ohne Z
 | `MT00SWXXYYNT` | Eingang XX → Ausgang YY (zweistellig) |
 | `MT00SWXX00NT` | Eingang XX → alle Ausgänge |
 | `MT00SW0000NT` | Spiegeln 1→1, 2→2 … |
-| `MT00SW0Y0+NT` | Ausgang Y → Quad-Multiviewer (HMA0404A60) |
-| `MT00SW000+NT` | Alle Ausgänge → Quad-Multiviewer |
+| `MT00SW0+0YNT` | Ausgang Y → Quad-Multiviewer (HMA0404A60) |
+| `MT00SW0+00NT` | Alle Ausgänge → Quad-Multiviewer |
 | `MT00RD0000NT` | Status abfragen → Antwort `LINK:O1I1;O2I+;O3I1;O4I+;END` (ein Frame für alle Ausgänge, `+` = Quad) |
 
 Presets (`MT00RD01XXNT` / `MT00SV00XXNT`) und Buzzer (`MT00BZEN0xNT`) stammen aus dem
