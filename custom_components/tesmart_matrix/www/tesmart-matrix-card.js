@@ -1,12 +1,12 @@
-/* TESmart Matrix Card – Kreuzschiene als klickbare Tabelle.
- * Zeilen = Eingänge, Spalten = Ausgänge. Klick auf eine Zelle schaltet den
+/* TESmart Matrix Card - Kreuzschiene als klickbare Tabelle.
+ * Zeilen = Eingaenge, Spalten = Ausgaenge. Klick auf eine Zelle schaltet den
  * Eingang auf den Ausgang (select.select_option). Ohne Konfiguration werden
  * alle Select-Entities der Integration (Attribut output_number) verwendet.
  *
  * type: custom:tesmart-matrix-card
  * title: Besprechungsraum          # optional
  * entities: [select.a, select.b]   # optional, Reihenfolge = Spalten
- * transpose: false                 # optional, true = Ausgänge als Zeilen
+ * transpose: false                 # optional, true = Ausgaenge als Zeilen
  */
 const CARD = "tesmart-matrix-card";
 
@@ -44,7 +44,7 @@ class TesmartMatrixCard extends HTMLElement {
   }
 
   _name(state) {
-    // "<Gerät> <Ausgang>" → nur den Ausgangsnamen zeigen, wenn möglich
+    // "<Geraet> <Ausgang>" \u2192 nur den Ausgangsnamen zeigen, wenn moeglich
     const full = state.attributes.friendly_name || state.entity_id;
     const device = this._devicePrefix;
     return device && full.startsWith(device) ? full.slice(device.length).trim() : full;
@@ -63,7 +63,7 @@ class TesmartMatrixCard extends HTMLElement {
         <style>.empty{padding:16px;color:var(--secondary-text-color)}</style>`;
       return;
     }
-    // Gemeinsames Namenspräfix der Ausgänge (= Gerätename) abschneiden
+    // Gemeinsames Namenspraefix der Ausgaenge (= Geraetename) abschneiden
     const names = outputs.map((s) => s.attributes.friendly_name || s.entity_id);
     let prefix = names[0];
     for (const n of names) while (!n.startsWith(prefix)) prefix = prefix.slice(0, -1);
@@ -81,12 +81,12 @@ class TesmartMatrixCard extends HTMLElement {
       const inp = t ? inputs[c] : inputs[r];
       const active = out.state === inp;
       return `<button class="cell${active ? " active" : ""}" data-e="${out.entity_id}" data-o="${inp}"
-        title="${inp} → ${this._name(out)}" aria-pressed="${active}"></button>`;
+        title="${inp} \u2192 ${this._name(out)}" aria-pressed="${active}"></button>`;
     };
 
     let html = `<ha-card${this._config.title ? ` header="${this._config.title}"` : ""}>
       <div class="grid" style="grid-template-columns: auto repeat(${cols}, 1fr)">
-      <div class="corner">${t ? "Ausgang ↓ / Eingang →" : "Eingang ↓ / Ausgang →"}</div>`;
+      <div class="corner">${t ? "Ausgang \u2193 / Eingang \u2192" : "Eingang \u2193 / Ausgang \u2192"}</div>`;
     html += colLabels.map((l) => `<div class="col">${l}</div>`).join("");
     for (let r = 0; r < rows; r++) {
       html += `<div class="row">${rowLabels[r]}</div>`;
@@ -101,7 +101,7 @@ class TesmartMatrixCard extends HTMLElement {
       .cell{height:44px;border-radius:10px;border:2px solid var(--divider-color);background:var(--card-background-color);cursor:pointer;transition:background .15s}
       .cell:hover{border-color:var(--primary-color)}
       .cell.active{background:var(--primary-color);border-color:var(--primary-color)}
-      .cell.active::after{content:"●";color:var(--text-primary-color);font-size:1.2em}
+      .cell.active::after{content:"\u25cf";color:var(--text-primary-color);font-size:1.2em}
     </style>`;
     this._root.innerHTML = html;
     this._root.querySelectorAll(".cell").forEach((b) =>
@@ -118,7 +118,7 @@ if (!customElements.get(CARD)) {
   window.customCards.push({
     type: CARD,
     name: "TESmart Matrix Card",
-    description: "Kreuzschiene Eingänge × Ausgänge, Klick schaltet",
+    description: "Kreuzschiene Eingaenge \u00d7 Ausgaenge, Klick schaltet",
     preview: false,
   });
   console.info("%c TESMART-MATRIX-CARD %c geladen ", "background:#18BCF2;color:#1B2838;font-weight:bold", "");
